@@ -179,3 +179,34 @@ footer {
         font-size: 12px;
     }
 }
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 30px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 25px;
+}
+
+.nav-brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #5265a5;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #5265a5;
+}

@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduTrack | Student Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Dashboard Header -->
+        <div class="header">
+            <h1>EduTrack Student Performance Dashboard</h1>
+            <p>Welcome to your student performance overview.</p>
+        </div>
+
+        <!-- Statistics Section -->
+        <h2 class="section-title">Dashboard Overview</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p><%= totalStudents %></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Subjects</h3>
+                <p><%= totalSubjects %></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Score</h3>
+                <p><%= averageScore %>%</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Attendance Rate</h3>
+                <p><%= attendanceRate %>%</p>
+            </div>
+
+        </div>
+
+        <!-- Academic Performance Chart -->
+        <div class="chart-card">
+
+            <div class="chart-header">
+                <h2>Academic Performance</h2>
+                <p>Average student scores by subject</p>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="subjectChart"></canvas>
+            </div>
+
+        </div>
+
+
+<!-- Student Performance Overview -->
+<div class="chart-card">
+
+    <div class="chart-header">
+        <h2>Student Performance Overview</h2>
+        <p>Individual academic performance and assessment records</p>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Average Score</th>
+                    <th>Assessments</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% studentPerformance.forEach(student => { %>
+                    <tr>
+                        <td><%= student.student_id %></td>
+
+                        <td>
+                            <%= student.first_name %>
+                            <%= student.last_name %>
+                        </td>
+
+                        <td><%= student.class_name %></td>
+
+                        <td>
+                            <%= student.average_score !== null
+                                ? student.average_score + '%'
+                                : 'No results' %>
+                        </td>
+
+                        <td><%= student.total_assessments %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Student Performance Overview -->
+<div class="chart-card">
+
+    <div class="chart-header">
+        <h2>Student Performance Overview</h2>
+        <p>Individual academic performance and assessment records</p>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Average Score</th>
+                    <th>Assessments</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% studentPerformance.forEach(student => { %>
+                    <tr>
+                        <td><%= student.student_id %></td>
+
+                        <td>
+                            <%= student.first_name %>
+                            <%= student.last_name %>
+                        </td>
+
+                        <td><%= student.class_name %></td>
+
+                        <td>
+                            <%= student.average_score !== null
+                                ? student.average_score + '%'
+                                : 'No results' %>
+                        </td>
+
+                        <td><%= student.total_assessments %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<!-- Student Attendance Overview -->
+<div class="chart-card">
+
+    <div class="chart-header">
+        <h2>Student Attendance Overview</h2>
+        <p>Attendance records for each student</p>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Late</th>
+                    <th>Attendance Rate</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% studentAttendance.forEach(student => { %>
+                    <tr>
+                        <td><%= student.student_id %></td>
+
+                        <td>
+                            <%= student.first_name %>
+                            <%= student.last_name %>
+                        </td>
+
+                        <td><%= student.present_days %></td>
+                        <td><%= student.absent_days %></td>
+                        <td><%= student.late_days %></td>
+
+                        <td>
+                            <%= student.attendance_percentage !== null
+                                ? student.attendance_percentage + '%'
+                                : 'No records' %>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>EduTrack Student Performance Dashboard | 2026</p>
+        </footer>
+
+    </div>
+
+    <!-- Subject Performance Data -->
+    <script type="application/json" id="subjectData"><%- JSON.stringify(subjectPerformance) %></script>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Chart Configuration -->
+    <script>
+
+        // Get subject data from the server
+        const subjectData = JSON.parse(
+            document.getElementById('subjectData').textContent
+        );
+
+        // Get subject names
+        const subjectLabels = subjectData.map(
+            item => item.subject_name
+        );
+
+        // Get average scores
+        const subjectScores = subjectData.map(
+            item => Number(item.average_score)
+        );
+
+        // Get chart canvas
+        const ctx = document.getElementById('subjectChart');
+
+        // Create bar chart
+        new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+                labels: subjectLabels,
+
+                datasets: [{
+                    label: 'Average Score (%)',
+                    data: subjectScores,
+
+                    backgroundColor: [
+                        '#5265d4',
+                        '#7485e8',
+                        '#91a0ef',
+                        '#6578c9',
+                        '#a3afea'
+                    ],
+
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+
+                        title: {
+                            display: true,
+                            text: 'Average Score (%)'
+                        }
+                    },
+
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Average Score: ' +
+                                    context.parsed.y + '%';
+                            }
+                        }
+                    }
+                }
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
